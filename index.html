@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Currículum fácil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9edf1;--panel:#fff;--ink:#17202e;--mut:#5b6677;--line:#d5dbe3;--brand:#1c7c6e;--brand-ink:#fff;--field:#f6f8fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151c;--panel:#1a212b;--ink:#e8edf3;--mut:#9aa6b6;--line:#2c3644;--brand:#3fb5a2;--brand-ink:#06201b;--field:#121820}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10151c;--panel:#1a212b;--ink:#e8edf3;--mut:#9aa6b6;--line:#2c3644;--brand:#3fb5a2;--brand-ink:#06201b;--field:#121820}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+header.top h1{margin:0;font:700 1.25rem "Source Serif 4",Georgia,serif}
+header.top p{margin:0;color:var(--mut);font-size:.9rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--brand)}
+.btn.main{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.tabs{display:none}
+.app{display:grid;grid-template-columns:minmax(340px,480px) 1fr;gap:20px;padding:20px;max-width:1300px;margin:0 auto;align-items:start}
+.form{display:flex;flex-direction:column;gap:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--mut)}
+details[open] summary::after{content:"–"}
+.body{padding:0 16px 16px;display:grid;gap:12px}
+.hint{margin:0;color:var(--mut);font-size:.85rem}
+label{display:grid;gap:4px;font-weight:600;font-size:.88rem}
+input,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{resize:vertical;min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px dashed var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}
+.item .rm{justify-self:end;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:.82rem;padding:0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tpl{padding:10px 6px;border-radius:8px;border:2px solid var(--line);background:var(--field);color:var(--ink);font-weight:600;font-size:.85rem}
+.tpl[aria-pressed="true"]{border-color:var(--brand)}
+.note{font-size:.82rem;color:var(--mut);margin:4px 2px}
+.preview{position:sticky;top:12px}
+.sheetwrap{background:#c9d0d9;border-radius:12px;padding:14px;overflow:hidden}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheetwrap{background:#0a0e13}}
+.zoomer{width:794px;transform-origin:top left}
+/* ---------- Hoja del currículum (siempre blanca, como papel) ---------- */
+#cv{--ac:#1c7c6e;width:794px;min-height:1123px;background:#fff;color:#1d2330;font:14px/1.5 "Public Sans",Arial,sans-serif;padding:48px 52px}
+#cv h2{margin:0 0 8px;font-size:13px;letter-spacing:.02em;color:var(--ac);border-bottom:2px solid var(--ac);padding-bottom:3px}
+#cv .name{font:700 38px/1.1 "Source Serif 4",Georgia,serif;margin:0}
+#cv .role{font-size:17px;color:var(--ac);margin:4px 0 10px;font-weight:600}
+#cv .contact{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#4a5363}
+#cv section{margin-top:20px}
+#cv .job{margin-bottom:12px}
+#cv .jh{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+#cv .jh span{font-weight:500;color:#5b6677;white-space:nowrap;font-size:13px}
+#cv .co{color:#4a5363}
+#cv ul{margin:4px 0 0;padding-left:18px}
+#cv p{margin:0}
+#cv .tags{display:flex;flex-wrap:wrap;gap:6px}
+#cv .tags b{font-weight:500;border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:1px 10px;font-size:13px}
+#cv .empty{color:#9aa3b0;font-style:italic}
+/* Moderno: columna lateral de color */
+#cv.t-moderno{padding:0;display:grid;grid-template-columns:240px 1fr}
+#cv.t-moderno aside{background:var(--ac);color:#fff;padding:44px 24px}
+#cv.t-moderno aside h2{color:#fff;border-color:rgba(255,255,255,.5)}
+#cv.t-moderno aside .contact{flex-direction:column;color:#fff;font-size:13px;overflow-wrap:anywhere}
+#cv.t-moderno aside .tags b{color:#fff;border-color:rgba(255,255,255,.7)}
+#cv.t-moderno main{padding:44px 40px}
+#cv.t-moderno .name{font-size:34px}
+/* Sencillo: una columna, centrado */
+#cv.t-sencillo header{text-align:center;border-bottom:3px double var(--ac);padding-bottom:14px}
+#cv.t-sencillo .contact{justify-content:center}
+#cv.t-sencillo h2{border:0;text-transform:none;font-size:15px;text-align:left}
+.ai{display:none}
+body.hasai .btn.ai{display:inline-block;justify-self:start}
+body.hasai details.ai{display:block}
+.sg{background:var(--field);border:1px solid var(--brand);border-radius:10px;padding:12px;display:grid;gap:8px;margin-top:2px}
+.sg small{color:var(--mut)}
+.sg p{margin:0;white-space:pre-wrap}
+.sgb{display:flex;gap:8px;flex-wrap:wrap}
+.rv{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.photo{display:flex;gap:14px;align-items:center}
+.thumb{width:76px;height:76px;flex:none;border-radius:50%;background:var(--field) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;font-size:.72rem;color:var(--mut);text-align:center}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pbtns .hint{flex-basis:100%}
+#cv header{display:flex;align-items:center;justify-content:space-between;gap:24px}
+#cv .hi{flex:1;min-width:0}
+#cv .ph{width:118px;height:118px;border-radius:50%;object-fit:cover;flex:none;display:block}
+#cv.t-moderno aside .ph,#cv.t-lateral aside .ph{width:150px;height:150px;margin:0 auto 22px}
+#cv.t-sencillo header,#cv.t-elegante header{flex-direction:column;text-align:center;gap:12px}
+#cv.t-sencillo .ph,#cv.t-elegante .ph{order:-1}
+#cv.t-banda header{background:var(--ac);color:#fff;margin:-48px -52px 8px;padding:38px 52px}
+#cv.t-banda .role,#cv.t-banda .contact{color:#fff}
+#cv.t-banda .ph{border:4px solid #fff}
+#cv.t-banda .empty{color:rgba(255,255,255,.7)}
+#cv.t-lateral{padding:0;display:grid;grid-template-columns:240px 1fr}
+#cv.t-lateral aside{background:#eef1f5;padding:40px 24px}
+#cv.t-lateral aside .contact{flex-direction:column;overflow-wrap:anywhere}
+#cv.t-lateral main{padding:44px 40px}
+#cv.t-lateral .name{font-size:34px}
+#cv.t-elegante .name{font-weight:500;letter-spacing:.04em}
+#cv.t-elegante header{border-bottom:1px solid #c9ced6;padding-bottom:18px}
+#cv.t-elegante .contact,#cv.t-elegante .tags{justify-content:center}
+#cv.t-elegante h2{text-align:center;border-bottom:1px solid #c9ced6;color:#1d2330;letter-spacing:.1em;font-size:12px}
+#cv.t-barra h2{border:0;border-left:6px solid var(--ac);padding:3px 0 3px 10px;font-size:15px;background:#f3f5f8;color:#1d2330}
+#cv.t-barra .ph{border-radius:14px}
+#cv.t-barra .name{font-family:"Public Sans",Arial,sans-serif}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr;padding:12px}
+ .tabs{display:flex;gap:8px;padding:10px 12px 0;max-width:1300px;margin:0 auto}
+ .tabs button{flex:1}
+ .tabs button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+ body[data-view="form"] .preview{display:none}
+ body[data-view="prev"] .form{display:none}
+ .preview{position:static}
+ .row{grid-template-columns:1fr}
+}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ header.top,.tabs,.form,.note{display:none!important}
+ .app,.preview{display:block;padding:0;margin:0;position:static}
+ .sheetwrap{padding:0;background:none;border-radius:0}
+ .zoomer{zoom:1!important;transform:none!important;width:auto}
+ #cv{width:210mm;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-view="form">
+<header class="top">
+  <div><h1>Currículum fácil</h1><p>Completa los pasos y tu currículum se arma solo.</p></div>
+  <div class="actions">
+    <button class="btn" id="ex">Ver un ejemplo</button>
+    <button class="btn" id="reset">Empezar de cero</button>
+    <button class="btn main" id="pdf">Guardar como PDF</button>
+  </div>
+</header>
+<div class="tabs">
+  <button class="btn" data-v="form" aria-pressed="true">Completar</button>
+  <button class="btn" data-v="prev" aria-pressed="false">Ver mi currículum</button>
+</div>
+<div class="app">
+  <div class="form">
+    <details open><summary>1. Tus datos</summary><div class="body">
+      <div class="photo"><div class="thumb" id="thumb">Sin foto</div><div class="pbtns"><input type="file" id="pf" accept="image/*" hidden><button class="btn" type="button" id="pbtn">Subir foto (opcional)</button><button class="btn" type="button" id="prm" hidden>Quitar foto</button><p class="hint" id="phmsg">Mejor una foto de frente y con fondo claro. Se recorta en cuadrado, desde el centro.</p></div></div>
+      <label>Nombre y apellido<input data-k="n" placeholder="Ej.: María Fernández" autocomplete="name"></label>
+      <label>¿A qué trabajo aspiras?<input data-k="role" placeholder="Ej.: Administrativa, Cocinero, Vendedor"></label>
+      <div class="row">
+        <label>Teléfono<input data-k="tel" placeholder="Ej.: 3456 123456" autocomplete="tel"></label>
+        <label>Correo electrónico<input data-k="email" placeholder="maria@correo.com" autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Ciudad<input data-k="city" placeholder="Ej.: Concordia, Entre Ríos"></label>
+        <label>LinkedIn o web (opcional)<input data-k="link" placeholder="linkedin.com/in/..."></label>
+      </div>
+    </div></details>
+    <details><summary>2. Sobre ti</summary><div class="body">
+      <p class="hint">Escribe 2 o 3 frases: quién eres, qué sabes hacer y qué buscas. Es lo primero que lee quien contrata.</p>
+      <label>Presentación breve<textarea data-k="sum" placeholder="Ej.: Persona responsable y ordenada, con 5 años de experiencia en atención al público. Busco un puesto administrativo donde aportar mi compromiso."></textarea></label>
+      <button class="btn ai" type="button" id="aiSum">✨ Escribir o mejorar con IA</button><div id="sgSum" aria-live="polite"></div>
+    </div></details>
+    <details><summary>3. Experiencia laboral</summary><div class="body">
+      <p class="hint">Empieza por el trabajo más reciente. Si no tienes experiencia, cuenta voluntariados, changas o tareas que hayas hecho.</p>
+      <div id="exp"></div>
+      <button class="btn" data-add="exp">+ Agregar otro trabajo</button>
+    </div></details>
+    <details><summary>4. Estudios</summary><div class="body">
+      <p class="hint">Incluye secundario, cursos y capacitaciones.</p>
+      <div id="edu"></div>
+      <button class="btn" data-add="edu">+ Agregar otro estudio</button>
+    </div></details>
+    <details><summary>5. Habilidades e idiomas</summary><div class="body">
+      <label>Habilidades (sepáralas con comas)<input data-k="skills" placeholder="Ej.: Atención al cliente, Excel, Trabajo en equipo"></label>
+      <button class="btn ai" type="button" id="aiSk">✨ Sugerir habilidades con IA</button><div id="sgSk" aria-live="polite"></div>
+      <label>Idiomas (sepáralos con comas)<input data-k="langs" placeholder="Ej.: Español nativo, Inglés básico"></label>
+    </div></details>
+    <details open><summary>6. Elige el diseño</summary><div class="body">
+      <div class="tpls" id="tpls">
+        <button class="tpl" data-t="clasico" aria-pressed="true">Clásico</button>
+        <button class="tpl" data-t="moderno" aria-pressed="false">Con columna</button>
+        <button class="tpl" data-t="sencillo" aria-pressed="false">Sencillo</button>
+        <button class="tpl" data-t="banda" aria-pressed="false">Con banda</button>
+        <button class="tpl" data-t="lateral" aria-pressed="false">Columna clara</button>
+        <button class="tpl" data-t="elegante" aria-pressed="false">Elegante</button>
+        <button class="tpl" data-t="barra" aria-pressed="false">Con barras</button>
+      </div>
+      <div class="swatches" id="sws" role="group" aria-label="Color"></div>
+    </div></details>
+    <details class="ai"><summary>✨ Revisión con IA</summary><div class="body">
+      <p class="hint">La IA lee tu currículum y te da consejos para mejorarlo. Para eso recibe el texto que escribiste.</p>
+      <button class="btn main ai" type="button" id="aiRev">Revisar mi currículum</button><div id="rvOut" aria-live="polite"></div>
+    </div></details>
+    <p class="note">Para guardar en PDF, toca «Guardar como PDF» arriba y elige «Guardar como PDF» como destino de impresión. Tus datos se guardan en este navegador.</p>
+  </div>
+  <div class="preview">
+    <div class="sheetwrap" id="wrap"><div class="zoomer" id="zoomer"><div id="cv"></div></div></div>
+  </div>
+</div>
+<script>
+(function(){
+var COLORS=[["#1c7c6e","Verde"],["#24407a","Azul"],["#8a2f4b","Bordó"],["#3a3f4a","Gris"],["#b4541a","Naranja"]];
+var KEY="cv-facil-v1";
+var blank=function(){return{n:"",role:"",tel:"",email:"",city:"",link:"",sum:"",skills:"",langs:"",tpl:"clasico",color:COLORS[0][0],
+  exp:[{role:"",co:"",when:"",what:""}],edu:[{title:"",school:"",when:""}]};};
+var sample=function(){return{n:"María Fernández",role:"Asistente administrativa",tel:"3456 123456",email:"maria.fernandez@correo.com",city:"Concordia, Entre Ríos",link:"",
+  sum:"Persona responsable y ordenada, con 5 años de experiencia en atención al público y tareas administrativas. Busco un puesto donde aportar mi compromiso y seguir aprendiendo.",
+  skills:"Atención al cliente, Excel, Facturación, Trabajo en equipo, Organización",langs:"Español nativo, Inglés básico",tpl:"clasico",color:COLORS[0][0],
+  exp:[{role:"Recepcionista",co:"Hotel Río Uruguay",when:"Mar 2021 – Actualidad",what:"Atención de huéspedes y llamadas\nManejo de reservas y facturación\nCoordinación con el equipo de limpieza"},
+       {role:"Vendedora",co:"Librería Central",when:"2018 – 2021",what:"Atención en mostrador y caja\nControl de stock y pedidos a proveedores"}],
+  edu:[{title:"Bachiller en Economía y Administración",school:"Escuela Nº 5",when:"2017"},{title:"Curso de Excel intermedio",school:"Centro de Capacitación",when:"2022"}]};};
+var S;
+try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
+if(!S||!S.exp)S=blank();
+var $=function(s,r){return(r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function list(s){return String(s||"").split(",").map(function(x){return x.trim()}).filter(Boolean)}
+function lines(s){return String(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+
+var FIELDS={
+ exp:[["role","Puesto","Ej.: Recepcionista"],["co","Empresa o lugar","Ej.: Hotel Río Uruguay"],["when","Período","Ej.: Mar 2021 – Actualidad"],["what","¿Qué hacías? (una tarea por línea)","Ej.: Atención de huéspedes","ta"]],
+ edu:[["title","Título o curso","Ej.: Bachiller en Economía"],["school","Institución","Ej.: Escuela Nº 5"],["when","Año o período","Ej.: 2017"]]
+};
+function renderLists(){
+ ["exp","edu"].forEach(function(kind){
+  var box=$("#"+kind);box.innerHTML="";
+  S[kind].forEach(function(it,i){
+   var d=document.createElement("div");d.className="item";
+   var h="";
+   FIELDS[kind].forEach(function(f){
+    h+="<label>"+f[1]+(f[3]?'<textarea data-f="'+f[0]+'" placeholder="'+f[2]+'">'+esc(it[f[0]])+"</textarea>":'<input data-f="'+f[0]+'" placeholder="'+f[2]+'" value="'+esc(it[f[0]])+'">')+"</label>";
+   });
+   if(kind==="exp")h+='<button class="btn ai" type="button" data-ai="tasks">✨ Sugerir tareas con IA</button><div data-sg aria-live="polite"></div>';
+   h+='<button class="rm" type="button">Quitar</button>';
+   d.innerHTML=h;
+   $$("[data-f]",d).forEach(function(el){el.addEventListener("input",function(){S[kind][i][el.dataset.f]=el.value;update()})});
+   var ab=$("[data-ai]",d);if(ab)ab.addEventListener("click",function(){aiTasks(i,ab,$("[data-sg]",d),$('[data-f="what"]',d))});
+   $(".rm",d).addEventListener("click",function(){S[kind].splice(i,1);if(!S[kind].length)S[kind].push({});renderLists();update()});
+   box.appendChild(d);
+  });
+ });
+}
+function showPh(){
+ var t=$("#thumb");
+ t.style.backgroundImage=S.photo?'url('+S.photo+')':"";
+ t.textContent=S.photo?"":"Sin foto";
+ $("#prm").hidden=!S.photo;
+ $("#pbtn").textContent=S.photo?"Cambiar foto":"Subir foto (opcional)";
+}
+function fillTop(){showPh();
+ $$("[data-k]").forEach(function(el){el.value=S[el.dataset.k]||""});
+ $$(".tpl").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===S.tpl))});
+ $$(".sw").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.c===S.color))});
+}
+function cvHTML(){
+ var contact=[S.tel,S.email,S.city,S.link].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
+ var head='<h1 class="name">'+(esc(S.n)||'<span class="empty">Tu nombre</span>')+'</h1>'+(S.role?'<div class="role">'+esc(S.role)+'</div>':"")+'<div class="contact">'+(contact||'<span class="empty">Tus datos de contacto</span>')+'</div>';
+ var ph=S.photo?'<img class="ph" alt="Foto" src="'+S.photo+'">':"";
+ var sum=S.sum?'<section><h2>Perfil</h2><p>'+esc(S.sum)+'</p></section>':"";
+ var exp=S.exp.filter(function(e){return e.role||e.co||e.what}).map(function(e){
+  var ls=lines(e.what);
+  return'<div class="job"><div class="jh"><div>'+esc(e.role)+'</div><span>'+esc(e.when)+'</span></div>'+(e.co?'<div class="co">'+esc(e.co)+'</div>':"")+(ls.length?'<ul>'+ls.map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+'</ul>':"")+'</div>';
+ }).join("");
+ exp=exp?'<section><h2>Experiencia laboral</h2>'+exp+'</section>':"";
+ var edu=S.edu.filter(function(e){return e.title||e.school}).map(function(e){
+  return'<div class="job"><div class="jh"><div>'+esc(e.title)+'</div><span>'+esc(e.when)+'</span></div>'+(e.school?'<div class="co">'+esc(e.school)+'</div>':"")+'</div>';
+ }).join("");
+ edu=edu?'<section><h2>Estudios</h2>'+edu+'</section>':"";
+ var sk=list(S.skills),lg=list(S.langs);
+ var skH=sk.length?'<section><h2>Habilidades</h2><div class="tags">'+sk.map(function(x){return"<b>"+esc(x)+"</b>"}).join("")+'</div></section>':"";
+ var lgH=lg.length?'<section><h2>Idiomas</h2><div class="tags">'+lg.map(function(x){return"<b>"+esc(x)+"</b>"}).join("")+'</div></section>':"";
+ if(S.tpl==="moderno"||S.tpl==="lateral"){
+  var c=[S.tel,S.email,S.city,S.link].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
+  return'<aside>'+ph+'<section style="margin-top:0"><h2>Contacto</h2><div class="contact">'+(c||'<span>Tus datos</span>')+'</div></section>'+skH+lgH+'</aside><main><h1 class="name">'+(esc(S.n)||'<span class="empty">Tu nombre</span>')+'</h1>'+(S.role?'<div class="role">'+esc(S.role)+'</div>':"")+sum+exp+edu+'</main>';
+ }
+ var hd='<header><div class="hi">'+head+'</div>'+ph+'</header>';
+ if(S.tpl==="banda")return hd+'<div class="bd">'+sum+exp+edu+skH+lgH+'</div>';
+ return hd+sum+exp+edu+skH+lgH;
+}
+function fit(){
+ var w=$("#wrap").clientWidth-28,z=$("#zoomer");
+ var s=Math.min(1,w/794);
+ z.style.zoom=s;
+ $("#wrap").style.height="auto";
+}
+function update(){
+ var cv=$("#cv");cv.className="t-"+S.tpl;cv.style.setProperty("--ac",S.color);cv.innerHTML=cvHTML();save();
+}
+$$("[data-k]").forEach(function(el){el.addEventListener("input",function(){S[el.dataset.k]=el.value;update()})});
+$$("[data-add]").forEach(function(b){b.addEventListener("click",function(){S[b.dataset.add].push({});renderLists();update();var it=$$(".item",$("#"+b.dataset.add)).pop();if(it)$("input,textarea",it).focus()})});
+$$(".tpl").forEach(function(b){b.addEventListener("click",function(){S.tpl=b.dataset.t;fillTop();update()})});
+var sw=$("#sws");
+COLORS.forEach(function(c){var b=document.createElement("button");b.className="sw";b.type="button";b.dataset.c=c[0];b.style.background=c[0];b.setAttribute("aria-label",c[1]);b.addEventListener("click",function(){S.color=c[0];fillTop();update()});sw.appendChild(b)});
+$("#ex").addEventListener("click",function(){var keep=S.photo;S=sample();if(keep)S.photo=keep;fillTop();renderLists();update()});
+var rs=$("#reset"),rt;
+rs.addEventListener("click",function(){
+ if(rs.dataset.sure){S=blank();fillTop();renderLists();update();rs.textContent="Empezar de cero";delete rs.dataset.sure;clearTimeout(rt);return}
+ rs.dataset.sure=1;rs.textContent="¿Borrar todo? Toca de nuevo";rt=setTimeout(function(){rs.textContent="Empezar de cero";delete rs.dataset.sure},4000);
+});
+$$(".tabs button").forEach(function(b){b.addEventListener("click",function(){
+ document.body.dataset.view=b.dataset.v;
+ $$(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+ setTimeout(fit,0);window.scrollTo(0,0);
+})});
+/* ---------- IA ---------- */
+var PROXY_URL="PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
+var AI=null;
+if(PROXY_URL.indexOf("https://")===0){
+ AI=function(prompt){
+  var k="cv-ia-"+new Date().toISOString().slice(0,10),n=0;
+  try{n=Number(localStorage.getItem(k)||0)}catch(e){}
+  if(n>=40)return Promise.reject({code:"rate_limited"});
+  try{localStorage.setItem(k,String(n+1))}catch(e){}
+  return fetch(PROXY_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({prompt:prompt})})
+   .then(function(r){return r.json()})
+   .then(function(j){if(j.error)throw{code:j.error};return{text:j.text||""}});
+ };
+ document.body.classList.add("hasai");
+}
+$("#pdf").addEventListener("click",function(){window.print()});
+var RULES="Eres un asistente que ayuda a personas sin experiencia a armar su currículum. Escribe en español neutro, con palabras simples y profesionales. No inventes empleos, fechas, títulos, cifras ni logros que la persona no haya mencionado. Responde solo con el texto pedido, sin comillas, sin markdown y sin explicaciones.";
+function sgMsg(host,t){host.innerHTML="";var p=document.createElement("p");p.className="hint";p.setAttribute("role","status");p.textContent=t;host.appendChild(p)}
+function sugg(host,text,label,onUse){
+ host.innerHTML="";var b=document.createElement("div");b.className="sg";
+ var h=document.createElement("small");h.textContent="Sugerencia de la IA. Revísala: tiene que ser verdad en tu caso.";
+ var p=document.createElement("p");p.textContent=text;
+ var r=document.createElement("div");r.className="sgb";
+ var a=document.createElement("button");a.type="button";a.className="btn main";a.textContent=label;
+ var d=document.createElement("button");d.type="button";d.className="btn";d.textContent="Descartar";
+ a.addEventListener("click",function(){onUse(text);host.innerHTML=""});
+ d.addEventListener("click",function(){host.innerHTML=""});
+ r.appendChild(a);r.appendChild(d);b.appendChild(h);b.appendChild(p);b.appendChild(r);host.appendChild(b);
+}
+function ask(btn,host,prompt,ok){
+ if(!AI)return;
+ var old=btn.textContent;btn.disabled=true;btn.textContent="Pensando…";sgMsg(host,"La IA está trabajando…");
+ AI(prompt,{cache:false}).then(function(r){
+  var t=((r&&r.text)||"").trim();
+  if(!t){sgMsg(host,"No se obtuvo respuesta. Intenta de nuevo.");return}
+  ok(t);
+ }).catch(function(e){
+  var c=e&&e.code;
+  sgMsg(host,c==="not_granted"?"Para usar la IA tienes que aceptar el permiso cuando aparezca.":c==="rate_limited"?"Hay muchas solicitudes. Espera un momento e intenta de nuevo.":"No se pudo generar la sugerencia. Intenta de nuevo.");
+ }).then(function(){btn.disabled=false;btn.textContent=old});
+}
+function cvText(){
+ var ex=S.exp.filter(function(e){return e.role||e.co||e.what}).map(function(e){return[e.role,e.co,e.when].filter(Boolean).join(" | ")+"\n"+(e.what||"")}).join("\n\n");
+ var ed=S.edu.filter(function(e){return e.title||e.school}).map(function(e){return[e.title,e.school,e.when].filter(Boolean).join(" | ")}).join("\n");
+ return"Nombre: "+(S.n||"(vacío)")+"\nPuesto buscado: "+(S.role||"(vacío)")+"\nContacto: "+([S.tel,S.email,S.city].filter(Boolean).join(", ")||"(vacío)")+"\nPresentación: "+(S.sum||"(vacía)")+"\n\nExperiencia:\n"+(ex||"(vacía)")+"\n\nEstudios:\n"+(ed||"(vacíos)")+"\n\nHabilidades: "+(S.skills||"(vacías)")+"\nIdiomas: "+(S.langs||"(vacíos)");
+}
+function aiTasks(i,btn,host,ta){
+ var e=S.exp[i];
+ if(!e.role){sgMsg(host,"Primero escribe el puesto (por ejemplo: Recepcionista).");return}
+ ask(btn,host,RULES+"\nPuesto: "+e.role+"\nLugar: "+(e.co||"no indicado")+"\n"+(e.what?"Tareas que la persona escribió (mejóralas y ordénalas sin agregar logros inventados):\n"+e.what:"La persona no escribió tareas: propone de 3 a 5 tareas habituales de ese puesto.")+"\nFormato: una tarea por línea, frases cortas, sin viñetas ni numeración.",
+  function(t){t=t.replace(/^\s*(?:[-•*]|\d+[.)])\s*/gm,"");sugg(host,t,"Usar estas tareas",function(x){e.what=x;ta.value=x;update()})});
+}
+$("#aiSum").addEventListener("click",function(){
+ var btn=this,host=$("#sgSum");
+ var ex=S.exp.filter(function(e){return e.role}).map(function(e){return e.role+(e.co?" en "+e.co:"")}).join("; ");
+ var ed=S.edu.filter(function(e){return e.title}).map(function(e){return e.title}).join("; ");
+ ask(btn,host,RULES+"\nPuesto al que aspira: "+(S.role||"no indicado")+"\nExperiencia: "+(ex||"no indicada")+"\nEstudios: "+(ed||"no indicados")+"\nHabilidades: "+(S.skills||"no indicadas")+"\n"+(S.sum?"Mejora este texto conservando su significado:\n"+S.sum:"Escribe una presentación de 2 a 3 frases (máximo 50 palabras), sin empezar con 'Yo soy'."),
+  function(t){sugg(host,t,"Usar este texto",function(x){S.sum=x;$('[data-k="sum"]').value=x;update()})});
+});
+$("#aiSk").addEventListener("click",function(){
+ var btn=this,host=$("#sgSk");
+ if(!S.role){sgMsg(host,"Primero escribe a qué trabajo aspiras (paso 1).");return}
+ ask(btn,host,RULES+"\nPuesto al que aspira: "+S.role+"\nPropone 8 habilidades útiles para ese puesto, separadas por comas, en una sola línea, de 1 a 3 palabras cada una."+(S.skills?" No repitas estas: "+S.skills:""),
+  function(t){sugg(host,t.replace(/\n+/g,", "),"Agregar a mis habilidades",function(x){
+   var cur=list(S.skills),seen={};cur.forEach(function(c){seen[c.toLowerCase()]=1});
+   list(x).forEach(function(c){if(!seen[c.toLowerCase()]){cur.push(c);seen[c.toLowerCase()]=1}});
+   S.skills=cur.join(", ");$('[data-k="skills"]').value=S.skills;update();
+  })});
+});
+$("#aiRev").addEventListener("click",function(){
+ var btn=this,host=$("#rvOut");
+ ask(btn,host,RULES+"\nRevisa este currículum y da de 4 a 6 consejos concretos y amables para mejorarlo (datos que faltan, errores de ortografía o redacción, cómo mostrar mejor la experiencia). Cada consejo en una línea que empiece con '• '. Si algo está bien, dilo en una última línea.\n\nCurrículum:\n"+cvText(),
+  function(t){host.innerHTML="";var p=document.createElement("p");p.className="rv";p.textContent=t;host.appendChild(p)});
+});
+var pf=$("#pf");
+$("#pbtn").addEventListener("click",function(){pf.click()});
+$("#prm").addEventListener("click",function(){delete S.photo;showPh();update()});
+pf.addEventListener("change",function(){
+ var f=pf.files&&pf.files[0];if(!f)return;
+ var msg=$("#phmsg"),r=new FileReader();
+ r.onload=function(){var im=new Image();
+  im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=400;
+   c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);
+   S.photo=c.toDataURL("image/jpeg",.85);msg.textContent="Foto lista. Se recorta en cuadrado, desde el centro.";showPh();update()};
+  im.onerror=function(){msg.textContent="No se pudo leer esa imagen. Prueba con otra en formato JPG o PNG."};
+  im.src=r.result};
+ r.onerror=function(){msg.textContent="No se pudo abrir el archivo. Prueba con otra foto."};
+ r.readAsDataURL(f);pf.value=""
+});
+window.addEventListener("resize",fit);
+fillTop();renderLists();update();fit();
+})();
+</script>
+</body>
+</html>
