@@ -315,7 +315,8 @@ summary{padding:16px 18px;font-size:1.05rem}
     <div class="sheetwrap" id="wrap"><div class="zoomer" id="zoomer"><div id="cv"></div></div></div>
   </div>
 </div>
-<footer class="foot">Hecho con cariño para Concordia, Entre Ríos 🍊 · Servicio gratuito</footer>
+<footer class="foot">Hecho con cariño para Concordia, Entre Ríos 🍊 · Servicio gratuito
+  <div id="vis" hidden style="margin-top:8px;font-weight:600">👥 <b id="vn">0</b> personas ya usaron Currículum fácil · hoy: <b id="vt">0</b> · 📄 <b id="vp">0</b> currículums guardados</div></footer>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -435,7 +436,14 @@ if(PROXY_URL.indexOf("https://")===0){
  };
  document.body.classList.add("hasai");
 }
-$("#pdf").addEventListener("click",function(){window.print()});
+function stat(a){return fetch(PROXY_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:a})}).then(function(r){return r.json()})}
+function showStats(j){if(!j||j.visits==null)return;var f=function(n){return Number(n).toLocaleString("es-AR")};$("#vn").textContent=f(j.visits);$("#vt").textContent=f(j.today);$("#vp").textContent=f(j.pdfs);$("#vis").hidden=false}
+function countPdf(){if(PROXY_URL.indexOf("https://")===0)stat("pdf").then(showStats).catch(function(){})}
+if(PROXY_URL.indexOf("https://")===0){
+ var first=true;try{first=!localStorage.getItem("cv-visited");localStorage.setItem("cv-visited","1")}catch(e){}
+ stat(first?"visit":"stats").then(showStats).catch(function(){});
+}
+$("#pdf").addEventListener("click",function(){countPdf();window.print()});
 var RULES="Eres un asistente que ayuda a personas sin experiencia a armar su currículum. Escribe en español neutro, con palabras simples y profesionales. No inventes empleos, fechas, títulos, cifras ni logros que la persona no haya mencionado. Responde solo con el texto pedido, sin comillas, sin markdown y sin explicaciones.";
 function sgMsg(host,t){host.innerHTML="";var p=document.createElement("p");p.className="hint";p.setAttribute("role","status");p.textContent=t;host.appendChild(p)}
 function sugg(host,text,label,onUse){
@@ -562,7 +570,7 @@ $$(".tpl").forEach(function(t){var c=document.createElement("button");c.type="bu
 COLORS.forEach(function(c){var b=document.createElement("button");b.className="sw";b.type="button";b.dataset.c=c[0];b.style.background=c[0];b.setAttribute("aria-label","Color "+c[1]);
  b.addEventListener("click",function(){S.color=c[0];fillTop();update()});$("#qsw").insertBefore(b,$("#zb"))});
 $("#zb").addEventListener("click",function(){zm=!zm;this.textContent=zm?"↔ Ver completo":"🔍 Ampliar";fit()});
-$("#pdf2").addEventListener("click",function(){window.print()});
+$("#pdf2").addEventListener("click",function(){countPdf();window.print()});
 var secs=$$(".form details"),ready=false,lastI=0;
 function vis(){return secs.filter(function(d){return d.offsetParent!==null})}
 function prog(){var v=vis(),i;for(i=0;i<v.length;i++)if(v[i].open){lastI=i;break}

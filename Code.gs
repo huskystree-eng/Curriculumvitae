@@ -1,21 +1,30 @@
 /**
- * Intermediario entre la app "Currículum fácil" y la API de Gemini.
- * La clave NO va en la página: se guarda en las "Propiedades del script"
- * con el nombre GEMINI_API_KEY.
+ * Intermediario de "Currículum fácil":
+ *  1) conecta la app con Gemini (la clave se guarda en las Propiedades del script),
+ *  2) lleva el contador de visitas y de PDF guardados.
+ * La clave NO va en la página: se guarda con el nombre GEMINI_API_KEY.
  */
 
 // Si Google cambia el nombre del modelo, copia el nombre actual desde AI Studio.
-const MODEL = "gemini-flash-latest";
+const MODEL = "gemini-flash-lite-latest";
 const MAX_PROMPT_CHARS = 6000;   // largo máximo de cada pedido
-const DAILY_LIMIT = 300;         // pedidos por día para TODA la app (protege tu cuota gratuita)
+const DAILY_LIMIT = 300;         // pedidos de IA por día para TODA la app
+const TZ = "America/Argentina/Buenos_Aires";
 
 function doPost(e) {
   try {
+    const body = JSON.parse((e.postData && e.postData.contents) || "{}");
+
+    // --- Contador (no necesita clave de Gemini) ---
+    if (body.action === "visit" || body.action === "pdf" || body.action === "stats") {
+      return out(countStat(body.action));
+    }
+
+    // --- IA con Gemini ---
     const props = PropertiesService.getScriptProperties();
     const key = props.getProperty("GEMINI_API_KEY");
     if (!key) return out({ error: "not_configured" });
 
-    const body = JSON.parse((e.postData && e.postData.contents) || "{}");
     const prompt = String(body.prompt || "");
     if (!prompt || prompt.length > MAX_PROMPT_CHARS) return out({ error: "bad_request" });
 
@@ -29,7 +38,7 @@ function doPost(e) {
         headers: { "x-goog-api-key": key },
         payload: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.6, maxOutputTokens: 2000 }
+          generationConfig: { temperature: 0.6, maxOutputTokens: 600 }
         }),
         muteHttpExceptions: true
       }
@@ -48,7 +57,30 @@ function doPost(e) {
   }
 }
 
-// Cuenta los pedidos del día (UTC) y corta al llegar al límite.
+// Suma una visita ("visit") o un PDF guardado ("pdf") y devuelve los totales.
+function countStat(action) {
+  const props = PropertiesService.getScriptProperties();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const today = Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd");
+    let visits = Number(props.getProperty("visits") || 0);
+    let pdfs = Number(props.getProperty("pdfs") || 0);
+    let tday = props.getProperty("vday") === today ? Number(props.getProperty("vtoday") || 0) : 0;
+    if (action === "visit") {
+      visits++; tday++;
+      props.setProperties({ visits: String(visits), vday: today, vtoday: String(tday) });
+    } else if (action === "pdf") {
+      pdfs++;
+      props.setProperty("pdfs", String(pdfs));
+    }
+    return { visits: visits, today: tday, pdfs: pdfs };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Cuenta los pedidos de IA del día (UTC) y corta al llegar al límite.
 function takeSlot(props) {
   const lock = LockService.getScriptLock();
   lock.waitLock(5000);
