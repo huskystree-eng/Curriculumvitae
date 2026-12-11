@@ -204,6 +204,10 @@ summary{padding:16px 18px;font-size:1.05rem}
  body.hasai .btn.ai{display:block;width:100%}
  .ped,.item{padding:10px}
 }
+.vbadge{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:600;font-size:.88rem;padding:6px 14px;border-radius:999px}
+.vfoot{display:inline-block;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;color:var(--ink);font-size:.92rem}
+.vfoot b{color:var(--brand)}
+.vbadge[hidden]{display:none}
 /* ---- impresión / PDF A4 (al final para ganar a las reglas de celular) ---- */
 @media print{
  @page{size:A4;margin:0}
@@ -231,6 +235,7 @@ summary{padding:16px 18px;font-size:1.05rem}
       <button class="btn" id="reset">Empezar de cero</button>
       <button class="btn main" id="pdf">Guardar como PDF</button>
     </div>
+    <div class="vbadge" id="vbadge" hidden></div>
   </div>
 </header>
 <section class="strip" aria-label="Fotos de Concordia">
@@ -316,7 +321,7 @@ summary{padding:16px 18px;font-size:1.05rem}
   </div>
 </div>
 <footer class="foot">Hecho con cariño para Concordia, Entre Ríos 🍊 · Servicio gratuito
-  <div id="vis" hidden style="margin-top:8px;font-weight:600">👥 <b id="vn">0</b> personas ya usaron Currículum fácil · hoy: <b id="vt">0</b> · 📄 <b id="vp">0</b> currículums guardados</div></footer>
+  <div class="vfoot" id="vis" role="status">👥 Contando visitas…</div></footer>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -437,11 +442,16 @@ if(PROXY_URL.indexOf("https://")===0){
  document.body.classList.add("hasai");
 }
 function stat(a){return fetch(PROXY_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:a})}).then(function(r){return r.json()})}
-function showStats(j){if(!j||j.visits==null)return;var f=function(n){return Number(n).toLocaleString("es-AR")};$("#vn").textContent=f(j.visits);$("#vt").textContent=f(j.today);$("#vp").textContent=f(j.pdfs);$("#vis").hidden=false}
-function countPdf(){if(PROXY_URL.indexOf("https://")===0)stat("pdf").then(showStats).catch(function(){})}
+function showStats(j){
+ var f=function(n){return Number(n).toLocaleString("es-AR")};
+ if(!j||j.visits==null){$("#vis").textContent="👥 Contador no disponible por ahora";return}
+ $("#vis").innerHTML="👥 <b>"+f(j.visits)+"</b> personas ya usaron Currículum fácil · hoy: <b>"+f(j.today)+"</b> · 📄 <b>"+f(j.pdfs)+"</b> currículums guardados";
+ var vb=$("#vbadge");vb.textContent="👥 "+f(j.visits)+" personas ya usaron la app";vb.hidden=false;
+}
+function countPdf(){if(PROXY_URL.indexOf("https://")===0)stat("pdf").then(showStats).catch(function(){showStats(null)})}
 if(PROXY_URL.indexOf("https://")===0){
  var first=true;try{first=!localStorage.getItem("cv-visited");localStorage.setItem("cv-visited","1")}catch(e){}
- stat(first?"visit":"stats").then(showStats).catch(function(){});
+ stat(first?"visit":"stats").then(showStats).catch(function(){showStats(null)});
 }
 $("#pdf").addEventListener("click",function(){countPdf();window.print()});
 var RULES="Eres un asistente que ayuda a personas sin experiencia a armar su currículum. Escribe en español neutro, con palabras simples y profesionales. No inventes empleos, fechas, títulos, cifras ni logros que la persona no haya mencionado. Responde solo con el texto pedido, sin comillas, sin markdown y sin explicaciones.";

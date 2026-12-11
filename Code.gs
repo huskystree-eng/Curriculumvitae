@@ -11,6 +11,11 @@ const MAX_PROMPT_CHARS = 6000;   // largo máximo de cada pedido
 const DAILY_LIMIT = 300;         // pedidos de IA por día para TODA la app
 const TZ = "America/Argentina/Buenos_Aires";
 
+// Abrir la URL /exec en el navegador muestra los números del contador.
+function doGet(e) {
+  return out(Object.assign({ ok: true }, countStat("stats")));
+}
+
 function doPost(e) {
   try {
     const body = JSON.parse((e.postData && e.postData.contents) || "{}");
