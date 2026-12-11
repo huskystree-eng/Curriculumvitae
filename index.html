@@ -2,14 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Currículum fácil</title>
+<title>Currículum fácil · Concordia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='11' fill='%23f28c28'/%3E%3Cpath d='M16 8q4-6 10-4-2 6-10 4z' fill='%233e8e41'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e9edf1;--panel:#fff;--ink:#17202e;--mut:#5b6677;--line:#d5dbe3;--brand:#1c7c6e;--brand-ink:#fff;--field:#f6f8fa}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151c;--panel:#1a212b;--ink:#e8edf3;--mut:#9aa6b6;--line:#2c3644;--brand:#3fb5a2;--brand-ink:#06201b;--field:#121820}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#10151c;--panel:#1a212b;--ink:#e8edf3;--mut:#9aa6b6;--line:#2c3644;--brand:#3fb5a2;--brand-ink:#06201b;--field:#121820}
+--bg:#f4efe6;--panel:#fff;--ink:#17202e;--mut:#5b6677;--line:#e3d9c8;--brand:#0f5f95;--brand-ink:#fff;--field:#f6f8fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151c;--panel:#1a212b;--ink:#e8edf3;--mut:#9aa6b6;--line:#2c3644;--brand:#5bb6ea;--brand-ink:#04243a;--field:#121820}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10151c;--panel:#1a212b;--ink:#e8edf3;--mut:#9aa6b6;--line:#2c3644;--brand:#5bb6ea;--brand-ink:#04243a;--field:#121820}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -111,6 +112,33 @@ body.hasai details.ai{display:block}
 #cv.t-barra h2{border:0;border-left:6px solid var(--ac);padding:3px 0 3px 10px;font-size:15px;background:#f3f5f8;color:#1d2330}
 #cv.t-barra .ph{border-radius:14px}
 #cv.t-barra .name{font-family:"Public Sans",Arial,sans-serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:#17375a}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;max-width:1300px;margin:0 auto;padding:24px 20px 96px}
+.hero h1{margin:2px 0 4px;font:700 2.2rem/1.1 "Source Serif 4",Georgia,serif;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero p{margin:0;max-width:34em}
+.hero .kicker{display:inline-block;background:#f28c28;color:#2b1200;font-weight:700;font-size:.78rem;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.hero .actions{margin-top:14px}
+.hero .btn{background:rgba(255,255,255,.95);color:#17375a;border-color:transparent}
+.hero .btn.main{background:#f28c28;color:#2b1200}
+.foot{text-align:center;color:var(--mut);font-size:.88rem;padding:8px 16px 28px}
+details[open]{border-left:4px solid #f28c28}
+.ped{display:grid;gap:10px;border:1px dashed var(--line);border-radius:10px;padding:12px}
+.ped[hidden]{display:none}
+.pe-view{width:280px;height:280px;margin:0 auto;overflow:hidden;background:#fff;touch-action:none;cursor:grab;border:3px solid var(--brand)}
+.pe-view canvas{display:block;width:280px;height:280px}
+.seg{display:flex;gap:8px}
+.tpl2{flex:1;padding:8px 6px;border-radius:8px;border:2px solid var(--line);background:var(--field);color:var(--ink);font-weight:600;font-size:.82rem}
+.tpl2[aria-pressed="true"]{border-color:var(--brand)}
+#cv .ph.s-circle{border-radius:50%}#cv .ph.s-round{border-radius:18px}#cv .ph.s-square{border-radius:0}
+#cv header .ph.side-left{order:-1}
+#cv .cols{display:grid;grid-template-columns:1fr 210px;gap:28px}
+#cv.t-rio .cols>div:last-child{background:#f4f7fa;padding:2px 16px 16px;border-radius:12px;align-self:start}
+#cv.t-citrico header{background:color-mix(in srgb,var(--ac) 14%,#fff);border-radius:20px;padding:24px 28px;margin-bottom:6px}
+#cv.t-citrico h2{border:0;background:var(--ac);color:#fff;display:inline-block;padding:3px 14px;border-radius:999px;font-size:12px}
+#cv.t-citrico .tags b{background:var(--ac);color:#fff}
+#cv.t-linea .job{border-left:2px solid var(--ac);padding-left:16px;position:relative;margin-left:5px}
+#cv.t-linea .job::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
 @media (max-width:900px){
  .app{grid-template-columns:1fr;padding:12px}
  .tabs{display:flex;gap:8px;padding:10px 12px 0;max-width:1300px;margin:0 auto}
@@ -124,7 +152,7 @@ body.hasai details.ai{display:block}
 @media print{
  @page{size:A4;margin:0}
  body{background:#fff}
- header.top,.tabs,.form,.note{display:none!important}
+ header.top,.hero,.foot,.tabs,.form,.note{display:none!important}
  .app,.preview{display:block;padding:0;margin:0;position:static}
  .sheetwrap{padding:0;background:none;border-radius:0}
  .zoomer{zoom:1!important;transform:none!important;width:auto}
@@ -133,12 +161,28 @@ body.hasai details.ai{display:block}
 </style>
 </head>
 <body data-view="form">
-<header class="top">
-  <div><h1>Currículum fácil</h1><p>Completa los pasos y tu currículum se arma solo.</p></div>
-  <div class="actions">
-    <button class="btn" id="ex">Ver un ejemplo</button>
-    <button class="btn" id="reset">Empezar de cero</button>
-    <button class="btn main" id="pdf">Guardar como PDF</button>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17375a"/><stop offset=".5" stop-color="#b9482c"/><stop offset=".72" stop-color="#f0a35e"/></linearGradient></defs>
+    <rect width="1200" height="240" fill="url(#sky)"/>
+    <circle cx="900" cy="150" r="54" fill="#fff0bf"/>
+    <path d="M0 162 Q150 150 300 162 T600 162 T900 162 T1200 162 V240 H0Z" fill="#1e6fa8"/>
+    <rect x="860" y="166" width="80" height="4" rx="2" fill="#fff0bf" opacity=".7"/><rect x="875" y="176" width="50" height="3" rx="1.5" fill="#fff0bf" opacity=".5"/>
+    <path d="M0 192 Q150 181 300 192 T600 192 T900 192 T1200 192 V240 H0Z" fill="#14507d"/>
+    <path d="M0 218 Q150 208 300 218 T600 218 T900 218 T1200 218 V240 H0Z" fill="#0f3d5e"/>
+    <g transform="translate(1000 8)"><path d="M0 16 Q70 -4 160 30" stroke="#2f6b3a" stroke-width="5" fill="none"/>
+      <ellipse cx="30" cy="12" rx="22" ry="9" fill="#3e8e41" transform="rotate(-20 30 12)"/><ellipse cx="100" cy="14" rx="22" ry="9" fill="#3e8e41" transform="rotate(15 100 14)"/>
+      <circle cx="55" cy="40" r="19" fill="#f28c28"/><circle cx="105" cy="46" r="17" fill="#f6a03a"/><circle cx="145" cy="56" r="15" fill="#f28c28"/></g>
+  </svg>
+  <div class="hero-in">
+    <p class="kicker">Gratis para vecinos de Concordia, Entre Ríos</p>
+    <h1>Currículum fácil</h1>
+    <p>Completa los pasos y tu currículum profesional se arma solo. Sin vueltas.</p>
+    <div class="actions">
+      <button class="btn" id="ex">Ver un ejemplo</button>
+      <button class="btn" id="reset">Empezar de cero</button>
+      <button class="btn main" id="pdf">Guardar como PDF</button>
+    </div>
   </div>
 </header>
 <div class="tabs">
@@ -148,7 +192,17 @@ body.hasai details.ai{display:block}
 <div class="app">
   <div class="form">
     <details open><summary>1. Tus datos</summary><div class="body">
-      <div class="photo"><div class="thumb" id="thumb">Sin foto</div><div class="pbtns"><input type="file" id="pf" accept="image/*" hidden><button class="btn" type="button" id="pbtn">Subir foto (opcional)</button><button class="btn" type="button" id="prm" hidden>Quitar foto</button><p class="hint" id="phmsg">Mejor una foto de frente y con fondo claro. Se recorta en cuadrado, desde el centro.</p></div></div>
+      <div class="photo"><div class="thumb" id="thumb">Sin foto</div><div class="pbtns"><input type="file" id="pf" accept="image/*" hidden><button class="btn" type="button" id="pbtn">Subir foto (opcional)</button><button class="btn" type="button" id="prm" hidden>Quitar foto</button><p class="hint" id="phmsg">Mejor una foto de frente y con fondo claro. Después podrás acomodarla.</p></div></div>
+      <div class="ped" id="ped" hidden>
+        <div class="pe-view" id="pev"><canvas id="pc" width="280" height="280"></canvas></div>
+        <p class="hint">Arrastra la foto para moverla y usa los controles para ajustarla.</p>
+        <label>Acercar<input type="range" id="pz" min="1" max="3" step="0.02" value="1"></label>
+        <label>Brillo<input type="range" id="pb" min="70" max="150" value="100"></label>
+        <label>Contraste<input type="range" id="pk" min="70" max="150" value="100"></label>
+        <div class="pbtns"><button class="btn" type="button" id="pauto">✨ Mejorar automático</button><button class="btn" type="button" id="prs">Restablecer</button></div>
+        <div class="hint">Forma</div><div class="seg" id="pshape"><button class="tpl2" type="button" data-v="circle">Círculo</button><button class="tpl2" type="button" data-v="round">Redondeada</button><button class="tpl2" type="button" data-v="square">Cuadrada</button></div>
+        <div class="hint">Ubicación en el currículum</div><div class="seg" id="pside"><button class="tpl2" type="button" data-v="left">Izquierda</button><button class="tpl2" type="button" data-v="right">Derecha</button></div>
+      </div>
       <label>Nombre y apellido<input data-k="n" placeholder="Ej.: María Fernández" autocomplete="name"></label>
       <label>¿A qué trabajo aspiras?<input data-k="role" placeholder="Ej.: Administrativa, Cocinero, Vendedor"></label>
       <div class="row">
@@ -189,6 +243,9 @@ body.hasai details.ai{display:block}
         <button class="tpl" data-t="lateral" aria-pressed="false">Columna clara</button>
         <button class="tpl" data-t="elegante" aria-pressed="false">Elegante</button>
         <button class="tpl" data-t="barra" aria-pressed="false">Con barras</button>
+        <button class="tpl" data-t="citrico" aria-pressed="false">Cítrico</button>
+        <button class="tpl" data-t="rio" aria-pressed="false">Dos columnas</button>
+        <button class="tpl" data-t="linea" aria-pressed="false">Línea de tiempo</button>
       </div>
       <div class="swatches" id="sws" role="group" aria-label="Color"></div>
     </div></details>
@@ -202,9 +259,10 @@ body.hasai details.ai{display:block}
     <div class="sheetwrap" id="wrap"><div class="zoomer" id="zoomer"><div id="cv"></div></div></div>
   </div>
 </div>
+<footer class="foot">Hecho con cariño para Concordia, Entre Ríos 🍊 · Servicio gratuito</footer>
 <script>
 (function(){
-var COLORS=[["#1c7c6e","Verde"],["#24407a","Azul"],["#8a2f4b","Bordó"],["#3a3f4a","Gris"],["#b4541a","Naranja"]];
+var COLORS=[["#0f5f95","Río"],["#c2410c","Naranja"],["#2f6b3a","Hoja"],["#8a2f4b","Bordó"],["#3a3f4a","Gris"]];
 var KEY="cv-facil-v1";
 var blank=function(){return{n:"",role:"",tel:"",email:"",city:"",link:"",sum:"",skills:"",langs:"",tpl:"clasico",color:COLORS[0][0],
   exp:[{role:"",co:"",when:"",what:""}],edu:[{title:"",school:"",when:""}]};};
@@ -247,13 +305,6 @@ function renderLists(){
   });
  });
 }
-function showPh(){
- var t=$("#thumb");
- t.style.backgroundImage=S.photo?'url('+S.photo+')':"";
- t.textContent=S.photo?"":"Sin foto";
- $("#prm").hidden=!S.photo;
- $("#pbtn").textContent=S.photo?"Cambiar foto":"Subir foto (opcional)";
-}
 function fillTop(){showPh();
  $$("[data-k]").forEach(function(el){el.value=S[el.dataset.k]||""});
  $$(".tpl").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===S.tpl))});
@@ -262,7 +313,7 @@ function fillTop(){showPh();
 function cvHTML(){
  var contact=[S.tel,S.email,S.city,S.link].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
  var head='<h1 class="name">'+(esc(S.n)||'<span class="empty">Tu nombre</span>')+'</h1>'+(S.role?'<div class="role">'+esc(S.role)+'</div>':"")+'<div class="contact">'+(contact||'<span class="empty">Tus datos de contacto</span>')+'</div>';
- var ph=S.photo?'<img class="ph" alt="Foto" src="'+S.photo+'">':"";
+ pp();var ph=S.photo?'<img class="ph s-'+S.pshape+' side-'+S.pside+'" alt="Foto" src="'+S.photo+'">':"";
  var sum=S.sum?'<section><h2>Perfil</h2><p>'+esc(S.sum)+'</p></section>':"";
  var exp=S.exp.filter(function(e){return e.role||e.co||e.what}).map(function(e){
   var ls=lines(e.what);
@@ -281,6 +332,7 @@ function cvHTML(){
   return'<aside>'+ph+'<section style="margin-top:0"><h2>Contacto</h2><div class="contact">'+(c||'<span>Tus datos</span>')+'</div></section>'+skH+lgH+'</aside><main><h1 class="name">'+(esc(S.n)||'<span class="empty">Tu nombre</span>')+'</h1>'+(S.role?'<div class="role">'+esc(S.role)+'</div>':"")+sum+exp+edu+'</main>';
  }
  var hd='<header><div class="hi">'+head+'</div>'+ph+'</header>';
+ if(S.tpl==="rio")return hd+'<div class="cols"><div>'+sum+exp+edu+'</div><div>'+skH+lgH+'</div></div>';
  if(S.tpl==="banda")return hd+'<div class="bd">'+sum+exp+edu+skH+lgH+'</div>';
  return hd+sum+exp+edu+skH+lgH;
 }
@@ -298,7 +350,7 @@ $$("[data-add]").forEach(function(b){b.addEventListener("click",function(){S[b.d
 $$(".tpl").forEach(function(b){b.addEventListener("click",function(){S.tpl=b.dataset.t;fillTop();update()})});
 var sw=$("#sws");
 COLORS.forEach(function(c){var b=document.createElement("button");b.className="sw";b.type="button";b.dataset.c=c[0];b.style.background=c[0];b.setAttribute("aria-label",c[1]);b.addEventListener("click",function(){S.color=c[0];fillTop();update()});sw.appendChild(b)});
-$("#ex").addEventListener("click",function(){var keep=S.photo;S=sample();if(keep)S.photo=keep;fillTop();renderLists();update()});
+$("#ex").addEventListener("click",function(){var kp={photo:S.photo,src:S.src,p:S.p,pshape:S.pshape,pside:S.pside};S=sample();for(var q in kp)if(kp[q])S[q]=kp[q];fillTop();renderLists();update()});
 var rs=$("#reset"),rt;
 rs.addEventListener("click",function(){
  if(rs.dataset.sure){S=blank();fillTop();renderLists();update();rs.textContent="Empezar de cero";delete rs.dataset.sure;clearTimeout(rt);return}
@@ -310,7 +362,7 @@ $$(".tabs button").forEach(function(b){b.addEventListener("click",function(){
  setTimeout(fit,0);window.scrollTo(0,0);
 })});
 /* ---------- IA ---------- */
-var PROXY_URL="https://script.google.com/macros/s/AKfycbw8b5mJImBsqXjRt0FHdLN95zqz9Gc-7Ct9ghi9DwSoW9rqyM7q0tkhUsqDkDwg1dlH/exec";
+var PROXY_URL="PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
 var AI=null;
 if(PROXY_URL.indexOf("https://")===0){
  AI=function(prompt){
@@ -383,20 +435,63 @@ $("#aiRev").addEventListener("click",function(){
  ask(btn,host,RULES+"\nRevisa este currículum y da de 4 a 6 consejos concretos y amables para mejorarlo (datos que faltan, errores de ortografía o redacción, cómo mostrar mejor la experiencia). Cada consejo en una línea que empiece con '• '. Si algo está bien, dilo en una última línea.\n\nCurrículum:\n"+cvText(),
   function(t){host.innerHTML="";var p=document.createElement("p");p.className="rv";p.textContent=t;host.appendChild(p)});
 });
+var PH={img:null,src:null},raf=0;
+function pp(){S.p=S.p||{z:1,x:0,y:0,b:100,c:100};S.pshape=S.pshape||"circle";S.pside=S.pside||"right"}
+function draw(cv,size){
+ var im=PH.img;if(!im)return;pp();
+ var c=cv.getContext("2d"),sc=Math.max(size/im.width,size/im.height)*S.p.z,w=im.width*sc,h=im.height*sc;
+ var x=Math.min(0,Math.max(size-w,(size-w)/2+S.p.x*size)),y=Math.min(0,Math.max(size-h,(size-h)/2+S.p.y*size));
+ S.p.x=(x-(size-w)/2)/size;S.p.y=(y-(size-h)/2)/size;
+ c.save();c.fillStyle="#fff";c.fillRect(0,0,size,size);
+ if("filter" in c)c.filter="brightness("+S.p.b+"%) contrast("+S.p.c+"%)";
+ c.drawImage(im,x,y,w,h);c.restore();
+}
+function showThumb(){var t=$("#thumb");t.style.backgroundImage=S.photo?"url("+S.photo+")":"";t.textContent=S.photo?"":"Sin foto";$("#prm").hidden=!S.photo;$("#pbtn").textContent=S.photo?"Cambiar foto":"Subir foto (opcional)"}
+function pressed(sel,v){$$(sel+" .tpl2").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))})}
+function shapeView(){pp();$("#pev").style.borderRadius=S.pshape==="circle"?"50%":S.pshape==="round"?"18px":"0";pressed("#pshape",S.pshape);pressed("#pside",S.pside)}
+function sync(){pp();$("#pz").value=S.p.z;$("#pb").value=S.p.b;$("#pk").value=S.p.c;draw($("#pc"),280);shapeView()}
+function showPh(){
+ pp();showThumb();var has=!!S.src;$("#ped").hidden=!has;shapeView();
+ if(!has){PH.img=null;PH.src=null;return}
+ if(PH.src===S.src&&PH.img){sync();return}
+ var im=new Image();im.onload=function(){PH.img=im;PH.src=S.src;sync()};im.src=S.src;
+}
+function apply(){
+ if(!PH.img)return;draw($("#pc"),280);
+ cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(function(){var o=document.createElement("canvas");o.width=o.height=400;draw(o,400);S.photo=o.toDataURL("image/jpeg",.88);showThumb();update()});
+}
+[["#pz","z"],["#pb","b"],["#pk","c"]].forEach(function(a){$(a[0]).addEventListener("input",function(){pp();S.p[a[1]]=Number(this.value);apply()})});
+var dr=null,pv=$("#pev");
+pv.addEventListener("pointerdown",function(e){dr={x:e.clientX,y:e.clientY};pv.setPointerCapture(e.pointerId);pv.style.cursor="grabbing"});
+pv.addEventListener("pointermove",function(e){if(!dr)return;pp();S.p.x+=(e.clientX-dr.x)/280;S.p.y+=(e.clientY-dr.y)/280;dr={x:e.clientX,y:e.clientY};apply()});
+function endDrag(){dr=null;pv.style.cursor="grab"}
+pv.addEventListener("pointerup",endDrag);pv.addEventListener("pointercancel",endDrag);
+$("#pauto").addEventListener("click",function(){
+ if(!PH.img)return;var t=document.createElement("canvas");t.width=t.height=32;var c=t.getContext("2d");c.drawImage(PH.img,0,0,32,32);
+ var d=c.getImageData(0,0,32,32).data,sum=0,i;for(i=0;i<d.length;i+=4)sum+=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+ var avg=sum/(d.length/4)||128;pp();S.p.b=Math.max(85,Math.min(140,Math.round(135/avg*100)));S.p.c=112;sync();apply();
+});
+$("#prs").addEventListener("click",function(){S.p={z:1,x:0,y:0,b:100,c:100};sync();apply()});
+$$("#pshape .tpl2").forEach(function(b){b.addEventListener("click",function(){S.pshape=b.dataset.v;shapeView();update()})});
+$$("#pside .tpl2").forEach(function(b){b.addEventListener("click",function(){S.pside=b.dataset.v;shapeView();update()})});
 var pf=$("#pf");
 $("#pbtn").addEventListener("click",function(){pf.click()});
-$("#prm").addEventListener("click",function(){delete S.photo;showPh();update()});
+$("#prm").addEventListener("click",function(){delete S.photo;delete S.src;showPh();update()});
 pf.addEventListener("change",function(){
  var f=pf.files&&pf.files[0];if(!f)return;
  var msg=$("#phmsg"),r=new FileReader();
  r.onload=function(){var im=new Image();
-  im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=400;
-   c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);
-   S.photo=c.toDataURL("image/jpeg",.85);msg.textContent="Foto lista. Se recorta en cuadrado, desde el centro.";showPh();update()};
+  im.onload=function(){
+   var m=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+   S.src=c.toDataURL("image/jpeg",.85);S.p={z:1,x:0,y:0,b:100,c:100};
+   var im2=new Image();im2.onload=function(){PH.img=im2;PH.src=S.src;msg.textContent="Foto lista. Acomódala a tu gusto.";showPh();apply()};im2.src=S.src;
+  };
   im.onerror=function(){msg.textContent="No se pudo leer esa imagen. Prueba con otra en formato JPG o PNG."};
   im.src=r.result};
  r.onerror=function(){msg.textContent="No se pudo abrir el archivo. Prueba con otra foto."};
- r.readAsDataURL(f);pf.value=""
+ r.readAsDataURL(f);pf.value="";
 });
 window.addEventListener("resize",fit);
 fillTop();renderLists();update();fit();
