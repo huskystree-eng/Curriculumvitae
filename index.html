@@ -260,6 +260,7 @@ details[open]{border-left:4px solid #f28c28}
   </div>
 </div>
 <footer class="foot">Hecho con cariño para Concordia, Entre Ríos 🍊 · Servicio gratuito</footer>
+<script src="config.js"></script>
 <script>
 (function(){
 var COLORS=[["#0f5f95","Río"],["#c2410c","Naranja"],["#2f6b3a","Hoja"],["#8a2f4b","Bordó"],["#3a3f4a","Gris"]];
@@ -362,7 +363,7 @@ $$(".tabs button").forEach(function(b){b.addEventListener("click",function(){
  setTimeout(fit,0);window.scrollTo(0,0);
 })});
 /* ---------- IA ---------- */
-var PROXY_URL="PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
+var PROXY_URL=(window.CV_CONFIG&&window.CV_CONFIG.PROXY_URL)||"https://script.google.com/macros/s/AKfycbw8b5mJImBsqXjRt0FHdLN95zqz9Gc-7Ct9ghi9DwSoW9rqyM7q0tkhUsqDkDwg1dlH/exec";
 var AI=null;
 if(PROXY_URL.indexOf("https://")===0){
  AI=function(prompt){
